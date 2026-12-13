@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://8p8jbe2cykd2"]
+
+[ext_resource type="PackedScene" uid="uid://ljlkwuolcc0n" path="res://wheel/wheel.tscn" id="1_6xmxd"]
+
+[node name="Node2D" type="Node2D" unique_id=667683236]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1567584181]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=322475764]
+polygon = PackedVector2Array(0, 1, 29, 18, 66, 29, 117, 50, 169, 75, 225, 98, 296, 114, 356, 100, 399, 71, 438, 32, 477, 26, 519, 63, 548, 128, 1149, 128, 1164, 341, -1, 343)
+
+[node name="CharacterBody2D" parent="StaticBody2D" unique_id=1254432127 instance=ExtResource("1_6xmxd")]
+position = Vector2(54, -64)

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bb77iis2xj1mq"]
+
+[ext_resource type="PackedScene" uid="uid://ljlkwuolcc0n" path="res://wheel/wheel.tscn" id="1_6xmxd"]
+[ext_resource type="Script" uid="uid://dyinpdeo472t0" path="res://world/endless_world.gd" id="2_tcf2h"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_db0tg"]
+b = Vector2(287, 125)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8vhke"]
+b = Vector2(315, 40)
+
+[node name="Node2D" type="Node2D" unique_id=667683236]
+
+[node name="CharacterBody2D" parent="." unique_id=1254432127 instance=ExtResource("1_6xmxd")]
+position = Vector2(33, -83)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=789645522]
+script = ExtResource("2_tcf2h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2018545396]
+shape = SubResource("SegmentShape2D_db0tg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1486578765]
+position = Vector2(287, 125)
+shape = SubResource("SegmentShape2D_8vhke")

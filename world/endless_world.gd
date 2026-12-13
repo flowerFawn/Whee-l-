@@ -1,0 +1,44 @@
+extends StaticBody2D
+
+
+var perlin_noise:FastNoiseLite = FastNoiseLite.new()
+
+@export var amplitude:float = 4000
+@export var frequency:float = 0.01
+
+func _ready() -> void:
+	perlin_noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	perlin_noise.seed = randi()
+	generate_world()
+
+func generate_world() -> void:
+	var current_x:float = 0
+	var segment_height:float
+	var last_point:Vector2 = Vector2.ZERO
+	var new_point:Vector2
+	for n in range(5000):
+		current_x += 50
+		segment_height = perlin_noise.get_noise_1d(current_x * frequency)
+		segment_height *= amplitude 
+		new_point = Vector2(current_x, segment_height)
+		create_segment(last_point, new_point)
+		last_point = new_point
+	current_x = 0
+	last_point = Vector2.ZERO
+	for n in range(50):
+		current_x -= 50
+		segment_height = perlin_noise.get_noise_1d(current_x * frequency)
+		segment_height *= amplitude 
+		new_point = Vector2(current_x, segment_height)
+		create_segment(last_point, new_point)
+		last_point = new_point
+	
+	
+func create_segment(start:Vector2, end:Vector2) -> void:
+	var new_collision:CollisionShape2D = CollisionShape2D.new()
+	var new_segment:SegmentShape2D = SegmentShape2D.new()
+	new_segment.a = Vector2.ZERO
+	new_segment.b = end - start
+	new_collision.shape = new_segment
+	add_child(new_collision)
+	new_collision.position = start

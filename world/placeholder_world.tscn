@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://8p8jbe2cykd2"]
+
+[ext_resource type="PackedScene" uid="uid://ljlkwuolcc0n" path="res://wheel/wheel.tscn" id="1_6xmxd"]
+
+[node name="Node2D" type="Node2D" unique_id=667683236]
+
+[node name="CharacterBody2D" parent="." unique_id=1254432127 instance=ExtResource("1_6xmxd")]
+position = Vector2(297, -100)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1567584181]
+position = Vector2(809, 1959)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=322475764]
+polygon = PackedVector2Array(0, 1, 29, 18, 66, 29, 117, 50, 169, 75, 225, 98, 296, 114, 356, 100, 399, 71, 438, 32, 477, 26, 519, 63, 548, 128, 1149, 128, 1164, 341, -1, 343)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1660805937]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D2" unique_id=752942002]
+position = Vector2(194.3343, 0)
+scale = Vector2(2.0132132, 1)
+polygon = PackedVector2Array(-35.43306, -45, 31.127205, 99, 110.10542, 223, 184.11646, 271, 316.24356, 317, 396.2152, 315, 488.60486, 283, 542.2504, 231, 565.0995, 176, 599.37305, 116, 624.7057, 63, 670.40375, 5, 715.6051, -20, 769.25073, -15, 824.3865, 31, 865.1174, 99, 898.8942, 176, 998.7346, 234, 1119.4371, 248, 1211.3301, 245, 1306.2032, 195, 1395.1158, 93, 1527.2429, -166, 1605.2278, -332, 1709.5386, -263, 1839.6788, -123, 1901.7686, -43, 2021.9745, 126, 2173.9702, 185, 2358.7495, 151, 2631.9448, 99, 2727.3145, 54, 2957.792, -68, 3099.8535, -180, 3333.8076, -271, 3314.9326, 547, -214.74838, 882)
