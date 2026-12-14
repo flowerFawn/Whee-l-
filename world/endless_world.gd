@@ -21,7 +21,7 @@ func generate_world() -> void:
 		segment_height = perlin_noise.get_noise_1d(current_x * frequency)
 		segment_height *= amplitude 
 		new_point = Vector2(current_x, segment_height)
-		create_segment(last_point, new_point)
+		create_full_segment(last_point, new_point)
 		if fmod(n, 50) == 0:
 			create_grunk(new_point)
 		last_point = new_point
@@ -32,9 +32,13 @@ func generate_world() -> void:
 		segment_height = perlin_noise.get_noise_1d(current_x * frequency)
 		segment_height *= amplitude 
 		new_point = Vector2(current_x, segment_height)
-		create_segment(last_point, new_point)
+		create_full_segment(last_point, new_point)
 		last_point = new_point
 	
+	
+func create_full_segment(start:Vector2, end:Vector2) -> void:
+	create_segment(start, end)
+	create_visual_segment(start, end)
 	
 func create_segment(start:Vector2, end:Vector2) -> void:
 	var new_collision:CollisionShape2D = CollisionShape2D.new()
@@ -44,6 +48,14 @@ func create_segment(start:Vector2, end:Vector2) -> void:
 	new_collision.shape = new_segment
 	add_child(new_collision)
 	new_collision.position = start
+	
+func create_visual_segment(start:Vector2, end:Vector2) -> void:
+	var new_polygon:Polygon2D = Polygon2D.new()
+	var low_end:Vector2 = Vector2(end.x, end.y + 1500)
+	var low_start:Vector2 = Vector2(start.x, start.y + 1500)
+	new_polygon.polygon = PackedVector2Array([start, end, low_end, low_start])
+	new_polygon.color = Color.BURLYWOOD
+	add_child(new_polygon)
 	
 func create_grunk(given_position:Vector2) -> void:
 	var new_grunk:Area2D = preload("uid://cd3hnv83dshaa").instantiate()

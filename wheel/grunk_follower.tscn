@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://vlnkpj2x2wqf"]
+
+[ext_resource type="Script" uid="uid://x45dc313r5v5" path="res://wheel/grunk_follower.gd" id="1_6dgnv"]
+[ext_resource type="Texture2D" uid="uid://dg72v6tw3k3vl" path="res://wheel/grunk.png" id="1_jv7h0"]
+
+[node name="Node2D" type="Node2D" unique_id=1260575650 node_paths=PackedStringArray("ray", "sprite")]
+script = ExtResource("1_6dgnv")
+ray = NodePath("RayCast2D")
+sprite = NodePath("Sprite2D")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=407272334]
+position = Vector2(0, -500)
+target_position = Vector2(0, 1000)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1183077751]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_jv7h0")

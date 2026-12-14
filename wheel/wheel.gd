@@ -11,12 +11,25 @@ const G = 9.8
 @export var grunk_line:Line2D
 @export var wheel_sprite:Sprite2D
 @export var camera:Camera2D
+@export var followers:Node2D
 
-var grunk_count = 1
+const MAX_GRUNKS:int = 10
+
+var grunk_count = 1:
+	get:
+		return grunk_count
+	set(value):
+		if value <= MAX_GRUNKS:
+			grunk_count = value
+			set_grunk_followers(grunk_count)
 
 var was_in_air:bool = true
 var acceleration:Vector2 #predelta
 var floor_angle:float = 0
+
+
+func _ready() -> void:
+	grunk_count = 1
 
 func _process(delta: float) -> void:
 	grunk_line.add_point(Vector2(position.x, position.y + 50))
@@ -27,6 +40,15 @@ func _process(delta: float) -> void:
 	var target_zoom = min(1, 1.1 - (velocity.length() * 0.001))
 	target_zoom = clamp(target_zoom, 0.5, 1)
 	camera.zoom = camera.zoom.move_toward(Vector2(target_zoom, target_zoom), 0.5 * delta)
+	
+func set_grunk_followers(grunks:int) -> void:
+	var grunk_followers:Array[Node2D]
+	grunk_followers.assign(followers.get_children())
+	for i in range(0, len(grunk_followers)):
+		grunk_followers[i].visible = false
+	for i in range(0, grunks):
+		grunk_followers[i].visible = true
+	
 	
 
 func _physics_process(delta: float) -> void:
@@ -49,7 +71,9 @@ func _physics_process(delta: float) -> void:
 		add_jump()
 	was_in_air = not is_on_floor()
 	velocity += acceleration * delta
+		
 	move_and_slide()
+
 
 
 func add_gravity() -> void:
@@ -65,8 +89,11 @@ func add_friction() -> void:
 func add_push() -> void:
 	if Input.is_action_pressed("Push Left"):
 		acceleration += Vector2.LEFT * push_force * grunk_count
+		followers.scale.x = -1
 	if Input.is_action_pressed("Push Right"):
 		acceleration += Vector2.RIGHT * push_force * grunk_count
+		followers.scale.x = 1
+		
 		
 func add_jump() -> void:
 	if Input.is_action_just_pressed("Jump"):

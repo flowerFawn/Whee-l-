@@ -115,6 +115,11 @@ Jump={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+2d_physics/layer_1="World"
+2d_physics/layer_2="Wheel"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -123,3 +128,4 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
+environment/defaults/default_clear_color=Color(0.41249573, 0.5234597, 0.99227947, 1)

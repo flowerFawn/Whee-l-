@@ -1,17 +1,21 @@
 [gd_scene format=3 uid="uid://cd3hnv83dshaa"]
 
-[ext_resource type="Script" uid="uid://dbcdaytvi677p" path="res://world/grunk.gd" id="1_8t3gp"]
-[ext_resource type="Texture2D" uid="uid://dg72v6tw3k3vl" path="res://wheel/grunk.png" id="2_xpa5d"]
+[ext_resource type="Script" uid="uid://dbcdaytvi677p" path="res://world/grunk_pickup.gd" id="1_gaog1"]
+[ext_resource type="Texture2D" uid="uid://dg72v6tw3k3vl" path="res://wheel/grunk.png" id="2_6xxj5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_igs38"]
 size = Vector2(40, 40)
 
 [node name="Area2D" type="Area2D" unique_id=1056565496]
-script = ExtResource("1_8t3gp")
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gaog1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=326332160]
+z_index = 4
+y_sort_enabled = true
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("2_xpa5d")
+texture = ExtResource("2_6xxj5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1698100431]
 shape = SubResource("RectangleShape2D_igs38")

@@ -9,4 +9,5 @@
 position = Vector2(1, -49)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=789645522]
+collision_mask = 3
 script = ExtResource("2_tcf2h")

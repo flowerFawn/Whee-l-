@@ -13,5 +13,6 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Wheel:
-		body.grunk_count += 1
-		queue_free()
+		if body.grunk_count < body.MAX_GRUNKS:
+			body.grunk_count += 1
+			queue_free()
