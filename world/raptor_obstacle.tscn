@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://be7cqrt8fq4ol"]
+
+[ext_resource type="Script" uid="uid://oa5lij47j01b" path="res://world/raptor_obstacle.gd" id="1_rctka"]
+[ext_resource type="Texture2D" uid="uid://w6kil2785r33" path="res://world/raptor.png" id="2_rctka"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igs38"]
+size = Vector2(30, 30)
+
+[node name="Area2D" type="Area2D" unique_id=1056565496]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_rctka")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=326332160]
+z_index = 4
+y_sort_enabled = true
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_rctka")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1698100431]
+shape = SubResource("RectangleShape2D_igs38")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

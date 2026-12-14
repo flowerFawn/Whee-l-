@@ -29,7 +29,7 @@ var floor_angle:float = 0
 
 
 func _ready() -> void:
-	grunk_count = 1
+	grunk_count = 2
 
 func _process(delta: float) -> void:
 	grunk_line.add_point(Vector2(position.x, position.y + 50))
@@ -97,7 +97,7 @@ func add_push() -> void:
 		
 func add_jump() -> void:
 	if Input.is_action_just_pressed("Jump"):
-		acceleration += Vector2.UP * push_force * 100
+		acceleration += Vector2.UP * push_force * 150 * sqrt(grunk_count)
 		
 func add_snap() -> void:
 	acceleration += -up_direction * 1000

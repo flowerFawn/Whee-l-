@@ -12,18 +12,23 @@ func _ready() -> void:
 	generate_world()
 
 func generate_world() -> void:
+	var r:float
 	var current_x:float = 0
 	var segment_height:float
 	var last_point:Vector2 = Vector2.ZERO
 	var new_point:Vector2
 	for n in range(5000):
+		r = randf()
 		current_x += 50
 		segment_height = perlin_noise.get_noise_1d(current_x * frequency)
 		segment_height *= amplitude 
 		new_point = Vector2(current_x, segment_height)
 		create_full_segment(last_point, new_point)
-		if fmod(n, 50) == 0:
+		if r < 0.01:
 			create_grunk(new_point)
+		elif r < 0.05:
+			create_raptor(new_point)
+			
 		last_point = new_point
 	current_x = 0
 	last_point = Vector2.ZERO
@@ -61,3 +66,8 @@ func create_grunk(given_position:Vector2) -> void:
 	var new_grunk:Area2D = preload("uid://cd3hnv83dshaa").instantiate()
 	add_child(new_grunk)
 	new_grunk.position = given_position
+	
+func create_raptor(given_position:Vector2) -> void:
+	var new_raptor:Area2D = preload("uid://be7cqrt8fq4ol").instantiate()
+	add_child(new_raptor)
+	new_raptor.position = given_position
