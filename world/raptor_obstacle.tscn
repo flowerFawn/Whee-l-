@@ -14,10 +14,12 @@ script = ExtResource("1_rctka")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=326332160]
 z_index = 4
 y_sort_enabled = true
+position = Vector2(0, -10)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_rctka")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1698100431]
+position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_igs38")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

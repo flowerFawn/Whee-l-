@@ -28,6 +28,10 @@ func generate_world() -> void:
 			create_grunk(new_point)
 		elif r < 0.05:
 			create_raptor(new_point)
+		elif r < 0.8:
+			create_common_obstacle(new_point)
+		elif r < 0.9:
+			create_uncommon_obstacle(new_point)
 			
 		last_point = new_point
 	current_x = 0
@@ -71,3 +75,13 @@ func create_raptor(given_position:Vector2) -> void:
 	var new_raptor:Area2D = preload("uid://be7cqrt8fq4ol").instantiate()
 	add_child(new_raptor)
 	new_raptor.position = given_position
+	
+func create_common_obstacle(given_position:Vector2) -> void:
+	var new_obstacle:Area2D = preload("uid://csa51ctmh2fsx").instantiate()
+	add_child(new_obstacle)
+	new_obstacle.position = given_position
+	
+func create_uncommon_obstacle(given_position:Vector2) -> void:
+	var new_obstacle:Area2D = preload("uid://dyx8nefmypkai").instantiate()
+	add_child(new_obstacle)
+	new_obstacle.position = given_position

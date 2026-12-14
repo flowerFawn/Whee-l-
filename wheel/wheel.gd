@@ -4,8 +4,12 @@ class_name Wheel
 const SPEED = 300.0
 const G = 9.8
 
+signal air_score_changed(new_air_score:int)
+
 @export var mass:int = 10
 @export var push_force:int = 50
+
+@export var score_per_air_second:float = 50
 
 
 @export var grunk_line:Line2D
@@ -19,7 +23,7 @@ var grunk_count = 1:
 	get:
 		return grunk_count
 	set(value):
-		if value <= MAX_GRUNKS:
+		if value <= MAX_GRUNKS and value >= 0:
 			grunk_count = value
 			set_grunk_followers(grunk_count)
 
@@ -27,9 +31,19 @@ var was_in_air:bool = true
 var acceleration:Vector2 #predelta
 var floor_angle:float = 0
 
+var air_time:float = 0
+var air_score:float:
+	get:
+		return air_score
+	set(value):
+		air_score = value
+		air_score_changed.emit(air_score)
+		
+
 
 func _ready() -> void:
 	grunk_count = 2
+	air_score_changed.connect(SignalBus.air_score_changed_recieved)
 
 func _process(delta: float) -> void:
 	grunk_line.add_point(Vector2(position.x, position.y + 50))
@@ -56,6 +70,10 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		up_direction = get_floor_normal()
 	if was_in_air and is_on_floor():
+		air_time = 0
+		Score.add_score(air_score)
+		air_score = 0
+		
 		if velocity.x >= 0:
 			velocity = up_direction.rotated(PI / 2) * velocity.length()
 		else:
@@ -69,6 +87,9 @@ func _physics_process(delta: float) -> void:
 		add_push()
 		add_snap()
 		add_jump()
+	else:
+		air_time += delta
+		air_score += delta * score_per_air_second
 	was_in_air = not is_on_floor()
 	velocity += acceleration * delta
 		
@@ -97,7 +118,7 @@ func add_push() -> void:
 		
 func add_jump() -> void:
 	if Input.is_action_just_pressed("Jump"):
-		acceleration += Vector2.UP * push_force * 150 * sqrt(grunk_count)
+		acceleration += Vector2.UP * push_force * 150 * pow(grunk_count, 0.33)
 		
 func add_snap() -> void:
 	acceleration += -up_direction * 1000

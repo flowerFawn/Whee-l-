@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dyx8nefmypkai"]
+
+[ext_resource type="Script" uid="uid://b6h4ahos74mjq" path="res://world/obstacle.gd" id="1_fqb8s"]
+[ext_resource type="Texture2D" uid="uid://bpcg6ctx5nujk" path="res://world/tent.png" id="2_fqb8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igs38"]
+size = Vector2(30, 30)
+
+[node name="Area2D" type="Area2D" unique_id=1056565496]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_fqb8s")
+score_given = 50
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=326332160]
+z_index = 4
+y_sort_enabled = true
+position = Vector2(0, -10)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_fqb8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1698100431]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_igs38")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -14,10 +14,12 @@ script = ExtResource("1_gaog1")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=326332160]
 z_index = 4
 y_sort_enabled = true
+position = Vector2(0, -5)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_6xxj5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1698100431]
+position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_igs38")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
