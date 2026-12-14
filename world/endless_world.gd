@@ -22,6 +22,8 @@ func generate_world() -> void:
 		segment_height *= amplitude 
 		new_point = Vector2(current_x, segment_height)
 		create_segment(last_point, new_point)
+		if fmod(n, 50) == 0:
+			create_grunk(new_point)
 		last_point = new_point
 	current_x = 0
 	last_point = Vector2.ZERO
@@ -42,3 +44,8 @@ func create_segment(start:Vector2, end:Vector2) -> void:
 	new_collision.shape = new_segment
 	add_child(new_collision)
 	new_collision.position = start
+	
+func create_grunk(given_position:Vector2) -> void:
+	var new_grunk:Area2D = preload("uid://cd3hnv83dshaa").instantiate()
+	add_child(new_grunk)
+	new_grunk.position = given_position

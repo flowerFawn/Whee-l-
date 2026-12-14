@@ -1,16 +1,18 @@
 extends CharacterBody2D
-
+class_name Wheel
 
 const SPEED = 300.0
 const G = 9.8
 
 @export var mass:int = 10
-@export var push_force:int = 100
+@export var push_force:int = 50
 
 
 @export var grunk_line:Line2D
 @export var wheel_sprite:Sprite2D
 @export var camera:Camera2D
+
+var grunk_count = 1
 
 var was_in_air:bool = true
 var acceleration:Vector2 #predelta
@@ -18,7 +20,8 @@ var floor_angle:float = 0
 
 func _process(delta: float) -> void:
 	grunk_line.add_point(Vector2(position.x, position.y + 50))
-	if len(grunk_line.points) >= 100:
+	var last_point_position:Vector2 = grunk_line.get_point_position(0)
+	if last_point_position.distance_squared_to(global_position) >= (grunk_count * 50) ** 2:
 		grunk_line.remove_point(0)
 	wheel_sprite.rotation += velocity.x * 0.0001
 	var target_zoom = min(1, 1.1 - (velocity.length() * 0.001))
@@ -61,9 +64,9 @@ func add_friction() -> void:
 		
 func add_push() -> void:
 	if Input.is_action_pressed("Push Left"):
-		acceleration += Vector2.LEFT * push_force
+		acceleration += Vector2.LEFT * push_force * grunk_count
 	if Input.is_action_pressed("Push Right"):
-		acceleration += Vector2.RIGHT * push_force
+		acceleration += Vector2.RIGHT * push_force * grunk_count
 		
 func add_jump() -> void:
 	if Input.is_action_just_pressed("Jump"):
