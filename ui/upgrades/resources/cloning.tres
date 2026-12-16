@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StartGrunksUpgrade" format=3 uid="uid://disjashumyomw"]
+
+[ext_resource type="Texture2D" uid="uid://bjytj2heik7jy" path="res://ui/upgrades/cloning.png" id="1_c4gak"]
+[ext_resource type="Script" uid="uid://d0qxeqduw1gbh" path="res://ui/upgrades/resources/start_grunks_upgrade.gd" id="2_j0cmw"]
+
+[resource]
+script = ExtResource("2_j0cmw")
+bonus_grunks = 1
+icon = ExtResource("1_c4gak")
+cost = 50
+metadata/_custom_type_script = "uid://d0qxeqduw1gbh"

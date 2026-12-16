@@ -1,0 +1,13 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://cu6bxvam65cb6"]
+
+[ext_resource type="Texture2D" uid="uid://di14iqk0ttsor" path="res://ui/theme/box_pressed.png" id="1_1kj2x"]
+
+[resource]
+texture = ExtResource("1_1kj2x")
+texture_margin_left = 60.0
+texture_margin_top = 60.0
+texture_margin_right = 60.0
+texture_margin_bottom = 60.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(1, 1, 1, 0.5882353)

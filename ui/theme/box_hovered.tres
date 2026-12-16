@@ -1,0 +1,12 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://bap0w4qcvyd0o"]
+
+[ext_resource type="Texture2D" uid="uid://ctqv1caorstfs" path="res://ui/theme/box_hovered.png" id="1_ueh0n"]
+
+[resource]
+texture = ExtResource("1_ueh0n")
+texture_margin_left = 60.0
+texture_margin_top = 60.0
+texture_margin_right = 60.0
+texture_margin_bottom = 60.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StartGrunksUpgrade" format=3 uid="uid://dl3tadu7r23in"]
+
+[ext_resource type="Texture2D" uid="uid://cub7vllxp0vxh" path="res://ui/upgrades/mitosis.png" id="1_gxveb"]
+[ext_resource type="Script" uid="uid://d0qxeqduw1gbh" path="res://ui/upgrades/resources/start_grunks_upgrade.gd" id="2_0vc2b"]
+
+[resource]
+script = ExtResource("2_0vc2b")
+bonus_grunks = 1
+icon = ExtResource("1_gxveb")
+cost = 60
+metadata/_custom_type_script = "uid://d0qxeqduw1gbh"

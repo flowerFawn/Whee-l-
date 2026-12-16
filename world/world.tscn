@@ -1,16 +1,24 @@
 [gd_scene format=3 uid="uid://bb77iis2xj1mq"]
 
 [ext_resource type="PackedScene" uid="uid://ljlkwuolcc0n" path="res://wheel/wheel.tscn" id="1_6xmxd"]
+[ext_resource type="Script" uid="uid://c4nugmvywl50e" path="res://world/world.gd" id="1_h5o24"]
 [ext_resource type="Script" uid="uid://dyinpdeo472t0" path="res://world/endless_world.gd" id="2_tcf2h"]
 [ext_resource type="PackedScene" uid="uid://bw1ub30d8enbk" path="res://ui/hud/hud.tscn" id="3_4717r"]
 
-[node name="Node2D" type="Node2D" unique_id=667683236]
+[node name="Node2D" type="Node2D" unique_id=667683236 node_paths=PackedStringArray("wheel")]
+script = ExtResource("1_h5o24")
+wheel = NodePath("CharacterBody2D/CharacterBody2D")
 
 [node name="CharacterBody2D" parent="." unique_id=1254432127 instance=ExtResource("1_6xmxd")]
 position = Vector2(1, -49)
+
+[node name="CharacterBody2D" parent="CharacterBody2D" index="1" unique_id=1254432127 node_paths=PackedStringArray("world")]
+world = NodePath("../..")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=789645522]
 collision_mask = 3
 script = ExtResource("2_tcf2h")
 
 [node name="CanvasLayer" parent="." unique_id=1112426606 instance=ExtResource("3_4717r")]
+
+[editable path="CharacterBody2D"]

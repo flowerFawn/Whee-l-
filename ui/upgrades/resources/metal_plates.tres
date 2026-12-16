@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MassChangeUpgrade" format=3 uid="uid://bjtn6nriang6k"]
+
+[ext_resource type="Texture2D" uid="uid://dkdmy5312ki80" path="res://ui/upgrades/metal_plates.png" id="1_f0oe6"]
+[ext_resource type="Script" uid="uid://bl8uvgfbente1" path="res://ui/upgrades/resources/mass_upgrade.gd" id="1_v4d61"]
+
+[resource]
+script = ExtResource("1_v4d61")
+mass_change = 15
+icon = ExtResource("1_f0oe6")
+cost = 30
+metadata/_custom_type_script = "uid://bl8uvgfbente1"

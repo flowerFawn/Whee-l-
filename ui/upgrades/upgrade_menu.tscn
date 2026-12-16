@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://mc8sc3124fw8"]
+
+[ext_resource type="Theme" uid="uid://drptna3ybk5r0" path="res://ui/theme/base_theme.tres" id="1_kfdus"]
+[ext_resource type="Script" uid="uid://dkybpd66p57lr" path="res://ui/upgrades/upgrade_menu.gd" id="1_yxi0o"]
+[ext_resource type="Script" uid="uid://ce2kl83ncc6tk" path="res://ui/upgrades/upgrade_button.gd" id="3_87kk1"]
+[ext_resource type="Theme" uid="uid://c82fsq66qnwt6" path="res://ui/theme/upgrade_buttons_theme.tres" id="3_cfit3"]
+[ext_resource type="Resource" uid="uid://o2q1cdxbcwc3" path="res://ui/upgrades/resources/balloon.tres" id="3_yxi0o"]
+[ext_resource type="Resource" uid="uid://c5l8kkxabau30" path="res://ui/upgrades/resources/hollow_wood.tres" id="4_87kk1"]
+[ext_resource type="Resource" uid="uid://bjtn6nriang6k" path="res://ui/upgrades/resources/metal_plates.tres" id="5_27msm"]
+[ext_resource type="Resource" uid="uid://cmdbiv56m2vvc" path="res://ui/upgrades/resources/uranium_brick.tres" id="6_27msm"]
+[ext_resource type="Resource" uid="uid://bcpolcvmsi6ai" path="res://ui/upgrades/resources/reproduction.tres" id="7_kk7t8"]
+[ext_resource type="Resource" uid="uid://dl3tadu7r23in" path="res://ui/upgrades/resources/mitosis.tres" id="8_honv3"]
+[ext_resource type="Resource" uid="uid://disjashumyomw" path="res://ui/upgrades/resources/cloning.tres" id="8_r0khf"]
+[ext_resource type="Texture2D" uid="uid://4012a7tk3nhg" path="res://ui/upgrades/smart_grunk.png" id="10_pycy6"]
+[ext_resource type="Resource" uid="uid://dpwnpaoyfdb5s" path="res://ui/upgrades/resources/dumbbells.tres" id="12_ol8nl"]
+[ext_resource type="Resource" uid="uid://dg3dyuq1ig5wo" path="res://ui/upgrades/resources/creatine.tres" id="13_7rlk6"]
+[ext_resource type="Resource" uid="uid://ih3u2uqfn7wu" path="res://ui/upgrades/resources/robot_arm.tres" id="14_jktup"]
+[ext_resource type="Resource" uid="uid://djpi8uqbn8whn" path="res://ui/upgrades/resources/argiculture.tres" id="15_jktup"]
+[ext_resource type="Resource" uid="uid://du317gp4xaudm" path="res://ui/upgrades/resources/medicine.tres" id="16_7q5dj"]
+
+[node name="UpgradeMenu" type="Control" unique_id=413556254 node_paths=PackedStringArray("point_counter", "upgrade_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_kfdus")
+script = ExtResource("1_yxi0o")
+point_counter = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/Label")
+upgrade_container = NodePath("VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1530737418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=559215382]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/HBoxContainer" unique_id=180724341]
+layout_mode = 2
+size_flags_horizontal = 19
+theme = ExtResource("3_cfit3")
+
+[node name="HFlowContainer" type="HFlowContainer" parent="VBoxContainer/HBoxContainer/ScrollContainer" unique_id=1632038712]
+layout_mode = 2
+size_flags_horizontal = 19
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=195986960]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("3_yxi0o")
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=389832751]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("4_87kk1")
+
+[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=300925433]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("5_27msm")
+
+[node name="Button4" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=6961947]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("6_27msm")
+
+[node name="Button5" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=1933846896]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("7_kk7t8")
+
+[node name="Button7" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=2140431047]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("8_r0khf")
+
+[node name="Button6" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=1454315072]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("8_honv3")
+
+[node name="Button8" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=1525382671]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("12_ol8nl")
+
+[node name="Button9" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=672965294]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("13_7rlk6")
+
+[node name="Button10" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=290668467]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("14_jktup")
+
+[node name="Button11" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=639291119]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("15_jktup")
+
+[node name="Button12" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=440232299]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("16_7q5dj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1540049546]
+custom_maximum_size = Vector2(140, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1959535661]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 0
+text = "Points
+"
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1019750804]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 26
+texture = ExtResource("10_pycy6")
+stretch_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1390559995]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1576999626]
+layout_mode = 2
+size_flags_horizontal = 26
+size_flags_vertical = 17
+theme_override_font_sizes/font_size = 64
+text = "Start"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button2" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button2" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button3" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button3" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button4" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button4" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button5" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button5" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button7" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button7" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button6" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button6" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button8" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button8" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button9" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button9" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button10" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button10" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button11" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button11" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button12" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button12" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MaxGrunksUpgrade" format=3 uid="uid://du317gp4xaudm"]
+
+[ext_resource type="Texture2D" uid="uid://cxlko38cf2wg0" path="res://ui/upgrades/medicine.png" id="1_8f73d"]
+[ext_resource type="Script" uid="uid://cg6dh8xuojcio" path="res://ui/upgrades/resources/max_grunks_upgrade.gd" id="2_ix6ja"]
+
+[resource]
+script = ExtResource("2_ix6ja")
+bonus_grunks = 3
+icon = ExtResource("1_8f73d")
+cost = 40
+metadata/_custom_type_script = "uid://cg6dh8xuojcio"

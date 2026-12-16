@@ -1,0 +1,12 @@
+[gd_resource type="Theme" format=3 uid="uid://c82fsq66qnwt6"]
+
+[ext_resource type="StyleBox" uid="uid://f0lqvtuk2hd4" path="res://ui/theme/box_transparent.tres" id="1_e2hqj"]
+[ext_resource type="StyleBox" uid="uid://ca8clnstwm5n3" path="res://ui/theme/box_hovered_transparent.tres" id="2_kpbxf"]
+[ext_resource type="StyleBox" uid="uid://cu6bxvam65cb6" path="res://ui/theme/box_pressed_transparent.tres" id="3_6s82y"]
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/styles/focus = ExtResource("1_e2hqj")
+Button/styles/hover = ExtResource("2_kpbxf")
+Button/styles/normal = ExtResource("1_e2hqj")
+Button/styles/pressed = ExtResource("3_6s82y")

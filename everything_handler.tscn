@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cjxspla4kt54x"]
+
+[ext_resource type="Script" uid="uid://da1vyb5joshga" path="res://everything_handler.gd" id="1_er6fd"]
+[ext_resource type="PackedScene" uid="uid://mc8sc3124fw8" path="res://ui/upgrades/upgrade_menu.tscn" id="2_k8dht"]
+
+[node name="EverythingHandler" type="Node" unique_id=1298377257 node_paths=PackedStringArray("upgrades")]
+script = ExtResource("1_er6fd")
+upgrades = NodePath("UpgradeMenu")
+
+[node name="UpgradeMenu" parent="." unique_id=413556254 instance=ExtResource("2_k8dht")]
+
+[connection signal="started_game" from="UpgradeMenu" to="." method="_on_upgrade_menu_started_game"]

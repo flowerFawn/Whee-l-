@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PushUpgrade" format=3 uid="uid://ih3u2uqfn7wu"]
+
+[ext_resource type="Texture2D" uid="uid://dbvf3mc3mq0ko" path="res://ui/upgrades/robot_arms.png" id="1_763kt"]
+[ext_resource type="Script" uid="uid://3ap40drge03u" path="res://ui/upgrades/resources/push_upgrade.gd" id="2_u6k0k"]
+
+[resource]
+script = ExtResource("2_u6k0k")
+push_multiplier_bonus = 0.5
+icon = ExtResource("1_763kt")
+cost = 100
+metadata/_custom_type_script = "uid://3ap40drge03u"

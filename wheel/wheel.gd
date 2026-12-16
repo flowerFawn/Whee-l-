@@ -6,8 +6,10 @@ const G = 9.8
 
 signal air_score_changed(new_air_score:int)
 
-@export var mass:int = 10
-@export var push_force:int = 50
+signal died()
+
+var mass:int = 10
+var push_force:int = 50
 
 @export var score_per_air_second:float = 50
 
@@ -15,17 +17,22 @@ signal air_score_changed(new_air_score:int)
 @export var grunk_line:Line2D
 @export var wheel_sprite:Sprite2D
 @export var camera:Camera2D
-@export var followers:Node2D
+@export var followers:FollowerCollection
+@export var death_timer:Timer
 
-const MAX_GRUNKS:int = 10
+@export var world:World
+
+var max_grunks:int = 10
 
 var grunk_count = 1:
 	get:
 		return grunk_count
 	set(value):
-		if value <= MAX_GRUNKS and value >= 0:
+		if value <= max_grunks and value >= 0:
 			grunk_count = value
 			set_grunk_followers(grunk_count)
+		if value == 0:
+			death_timer.start()
 
 var was_in_air:bool = true
 var acceleration:Vector2 #predelta
@@ -42,8 +49,17 @@ var air_score:float:
 
 
 func _ready() -> void:
-	grunk_count = 2
 	air_score_changed.connect(SignalBus.air_score_changed_recieved)
+	died.connect(Score.convert_score_to_points)
+	died.connect(world.game_over)
+	
+func set_wheel(wheel_info:WheelInfo) -> void:
+	mass = wheel_info.mass
+	push_force *= wheel_info.push_multiplier
+	grunk_count = wheel_info.start_grunks
+	max_grunks = wheel_info.max_grunks
+	followers.add_followers(max_grunks)
+	
 
 func _process(delta: float) -> void:
 	grunk_line.add_point(Vector2(position.x, position.y + 50))
@@ -54,14 +70,11 @@ func _process(delta: float) -> void:
 	var target_zoom = min(1, 1.1 - (velocity.length() * 0.001))
 	target_zoom = clamp(target_zoom, 0.5, 1)
 	camera.zoom = camera.zoom.move_toward(Vector2(target_zoom, target_zoom), 0.5 * delta)
+	if Input.is_action_just_pressed("Back"):
+		died.emit()
 	
 func set_grunk_followers(grunks:int) -> void:
-	var grunk_followers:Array[Node2D]
-	grunk_followers.assign(followers.get_children())
-	for i in range(0, len(grunk_followers)):
-		grunk_followers[i].visible = false
-	for i in range(0, grunks):
-		grunk_followers[i].visible = true
+	followers.set_visible_grunks(grunks)
 	
 	
 
@@ -124,3 +137,7 @@ func add_snap() -> void:
 	acceleration += -up_direction * 1000
 	#if was_in_air and is_on_floor():
 		#acceleration += -up_direction * 10000
+
+
+func _on_deathtimer_timeout() -> void:
+	died.emit()

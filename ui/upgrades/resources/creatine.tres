@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PushUpgrade" format=3 uid="uid://dg3dyuq1ig5wo"]
+
+[ext_resource type="Texture2D" uid="uid://b2oyqfynpllq6" path="res://ui/upgrades/creatine.png" id="1_0otg7"]
+[ext_resource type="Script" uid="uid://3ap40drge03u" path="res://ui/upgrades/resources/push_upgrade.gd" id="2_riyff"]
+
+[resource]
+script = ExtResource("2_riyff")
+push_multiplier_bonus = 0.3
+icon = ExtResource("1_0otg7")
+cost = 50
+metadata/_custom_type_script = "uid://3ap40drge03u"
