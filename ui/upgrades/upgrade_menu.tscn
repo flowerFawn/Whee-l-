@@ -17,6 +17,8 @@
 [ext_resource type="Resource" uid="uid://ih3u2uqfn7wu" path="res://ui/upgrades/resources/robot_arm.tres" id="14_jktup"]
 [ext_resource type="Resource" uid="uid://djpi8uqbn8whn" path="res://ui/upgrades/resources/argiculture.tres" id="15_jktup"]
 [ext_resource type="Resource" uid="uid://du317gp4xaudm" path="res://ui/upgrades/resources/medicine.tres" id="16_7q5dj"]
+[ext_resource type="Resource" uid="uid://c3ttefkp72xuk" path="res://ui/upgrades/resources/spring.tres" id="17_wbto6"]
+[ext_resource type="Resource" uid="uid://pwt22wqjrt25" path="res://ui/upgrades/resources/rocket.tres" id="18_vt13e"]
 
 [node name="UpgradeMenu" type="Control" unique_id=413556254 node_paths=PackedStringArray("point_counter", "upgrade_container")]
 layout_mode = 3
@@ -124,6 +126,18 @@ icon_alignment = 1
 script = ExtResource("3_87kk1")
 upgrade = ExtResource("16_7q5dj")
 
+[node name="Button13" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=1303593865]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("17_wbto6")
+
+[node name="Button14" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer" unique_id=463339898]
+layout_mode = 2
+icon_alignment = 1
+script = ExtResource("3_87kk1")
+upgrade = ExtResource("18_vt13e")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1540049546]
 custom_maximum_size = Vector2(140, -1)
 layout_mode = 2
@@ -167,4 +181,6 @@ text = "Start"
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button10" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button10" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button11" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button11" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button12" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button12" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button13" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button13" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button14" to="VBoxContainer/HBoxContainer/ScrollContainer/HFlowContainer/Button14" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer2/Button" to="." method="_on_button_pressed"]

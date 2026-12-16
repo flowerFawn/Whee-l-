@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="JumpUpgrade" format=3 uid="uid://c3ttefkp72xuk"]
+
+[ext_resource type="Script" uid="uid://cb56br721jjk6" path="res://ui/upgrades/resources/jump_upgrade.gd" id="1_3gxpf"]
+[ext_resource type="Texture2D" uid="uid://bh6ddggy3f2ir" path="res://ui/upgrades/spring.png" id="1_fh5l6"]
+
+[resource]
+script = ExtResource("1_3gxpf")
+jump_force_multiplier = 0.2
+icon = ExtResource("1_fh5l6")
+cost = 40
+metadata/_custom_type_script = "uid://cb56br721jjk6"

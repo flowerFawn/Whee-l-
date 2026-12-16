@@ -3,46 +3,59 @@ extends StaticBody2D
 
 var perlin_noise:FastNoiseLite = FastNoiseLite.new()
 
+@export var wheel:Wheel
+
 @export var amplitude:float = 4000
 @export var frequency:float = 0.01
+
+
+var currently_created_x:int = 0
+var last_point:Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	perlin_noise.noise_type = FastNoiseLite.TYPE_PERLIN
 	perlin_noise.seed = randi()
 	generate_world()
+	
+	
+func _process(delta: float) -> void:
+	if wheel.global_position.x >= currently_created_x - 3000:
+		generate_segment()
 
 func generate_world() -> void:
-	var r:float
-	var current_x:float = 0
 	var segment_height:float
-	var last_point:Vector2 = Vector2.ZERO
 	var new_point:Vector2
-	for n in range(5000):
-		r = randf()
-		current_x += 50
-		segment_height = perlin_noise.get_noise_1d(current_x * frequency)
-		segment_height *= amplitude 
-		new_point = Vector2(current_x, segment_height)
-		create_full_segment(last_point, new_point)
-		if r < 0.01:
-			create_grunk(new_point)
-		elif r < 0.05:
-			create_raptor(new_point)
-		elif r < 0.8:
-			create_common_obstacle(new_point)
-		elif r < 0.9:
-			create_uncommon_obstacle(new_point)
-			
-		last_point = new_point
-	current_x = 0
-	last_point = Vector2.ZERO
+	var backwards_x:int
 	for n in range(50):
-		current_x -= 50
-		segment_height = perlin_noise.get_noise_1d(current_x * frequency)
+		generate_segment()
+	
+	var backwards_last_point = Vector2.ZERO
+	backwards_x = 0
+	for n in range(50):
+		backwards_x -= 50
+		segment_height = perlin_noise.get_noise_1d(backwards_x * frequency)
 		segment_height *= amplitude 
-		new_point = Vector2(current_x, segment_height)
-		create_full_segment(last_point, new_point)
-		last_point = new_point
+		new_point = Vector2(backwards_x, segment_height)
+		create_full_segment(backwards_last_point, new_point)
+		backwards_last_point = new_point
+		
+		
+func generate_segment() -> void:
+	var r:float = randf()
+	var segment_height:float = perlin_noise.get_noise_1d(currently_created_x * frequency)
+	segment_height *= amplitude 
+	var new_point = Vector2(currently_created_x, segment_height)
+	create_full_segment(last_point, new_point)
+	if r < 0.01:
+		create_grunk(new_point)
+	elif r < 0.05:
+		create_raptor(new_point)
+	elif r < 0.8:
+		create_common_obstacle(new_point)
+	elif r < 0.9:
+		create_uncommon_obstacle(new_point)
+	last_point = new_point
+	currently_created_x += 50
 	
 	
 func create_full_segment(start:Vector2, end:Vector2) -> void:

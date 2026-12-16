@@ -15,9 +15,13 @@ position = Vector2(1, -49)
 [node name="CharacterBody2D" parent="CharacterBody2D" index="1" unique_id=1254432127 node_paths=PackedStringArray("world")]
 world = NodePath("../..")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=789645522]
+[node name="Deathtimer" parent="CharacterBody2D/CharacterBody2D" index="4" unique_id=23267693]
+one_shot = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=789645522 node_paths=PackedStringArray("wheel")]
 collision_mask = 3
 script = ExtResource("2_tcf2h")
+wheel = NodePath("../CharacterBody2D/CharacterBody2D")
 
 [node name="CanvasLayer" parent="." unique_id=1112426606 instance=ExtResource("3_4717r")]
 

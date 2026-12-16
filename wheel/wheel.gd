@@ -10,6 +10,7 @@ signal died()
 
 var mass:int = 10
 var push_force:int = 50
+var jump_force:int = 150
 
 @export var score_per_air_second:float = 50
 
@@ -56,9 +57,12 @@ func _ready() -> void:
 func set_wheel(wheel_info:WheelInfo) -> void:
 	mass = wheel_info.mass
 	push_force *= wheel_info.push_multiplier
-	grunk_count = wheel_info.start_grunks
+	jump_force
 	max_grunks = wheel_info.max_grunks
 	followers.add_followers(max_grunks)
+	grunk_count = wheel_info.start_grunks
+	followers.set_visible_grunks(grunk_count)
+
 	
 
 func _process(delta: float) -> void:
@@ -131,7 +135,7 @@ func add_push() -> void:
 		
 func add_jump() -> void:
 	if Input.is_action_just_pressed("Jump"):
-		acceleration += Vector2.UP * push_force * 150 * pow(grunk_count, 0.33)
+		acceleration += Vector2.UP * push_force * jump_force * pow(grunk_count, 0.33)
 		
 func add_snap() -> void:
 	acceleration += -up_direction * 1000
@@ -140,4 +144,5 @@ func add_snap() -> void:
 
 
 func _on_deathtimer_timeout() -> void:
-	died.emit()
+	if grunk_count == 0:
+		died.emit()
